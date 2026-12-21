@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "secondbrain"
-version = "0.1.0"
+version = "0.2.0"
 description = "Local second brain: index your folders and ask questions with cited answers."
 readme = "README.md"
 requires-python = ">=3.10"

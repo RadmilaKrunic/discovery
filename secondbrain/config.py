@@ -13,7 +13,8 @@ def _env(name: str, default: str) -> str:
 
 @dataclass(frozen=True)
 class Settings:
-    db_path: Path
+    home: Path
+    collection: str
     ollama_url: str
     embed_model: str
     chat_model: str
@@ -25,7 +26,8 @@ class Settings:
     def from_env(cls) -> "Settings":
         home = Path(_env("SB_HOME", str(Path.home() / ".secondbrain"))).expanduser()
         return cls(
-            db_path=Path(_env("SB_DB", str(home / "brain.db"))).expanduser(),
+            home=home,
+            collection=_env("SB_COLLECTION", "default"),
             ollama_url=_env("SB_OLLAMA_URL", "http://localhost:11434").rstrip("/"),
             embed_model=_env("SB_EMBED_MODEL", "nomic-embed-text"),
             chat_model=_env("SB_CHAT_MODEL", "llama3.2"),
