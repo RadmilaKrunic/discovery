@@ -93,6 +93,14 @@ class Store:
                 f"not {embedder_name} (dim {dim}). Run `sb index --rebuild` to re-embed everything."
             )
 
+    @property
+    def description(self) -> str:
+        return self.get_meta("description") or ""
+
+    def set_description(self, text: str) -> None:
+        self.set_meta("description", text.strip())
+        self.db.commit()
+
     def has_vectors(self) -> bool:
         return self.get_meta("embedder") is not None
 
@@ -212,6 +220,7 @@ class Store:
 
     def stats(self) -> dict:
         return {
+            "description": self.description,
             "roots": [str(r) for r in self.roots()],
             "files": self.db.execute("SELECT count(*) FROM files").fetchone()[0],
             "chunks": self.db.execute("SELECT count(*) FROM chunks").fetchone()[0],

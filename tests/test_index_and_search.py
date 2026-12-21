@@ -4,7 +4,7 @@ import pytest
 
 from secondbrain.answer import answer, build_messages
 from secondbrain.indexer import index_roots
-from secondbrain.mcp_server import _resolve_inside_roots
+from secondbrain.mcp_server import _resolve_inside_roots  # noqa: F401
 from secondbrain.search import hybrid_search
 from secondbrain.store import EmbeddingMismatch
 

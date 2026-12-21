@@ -19,17 +19,17 @@ class Answer:
     sources: list[Hit]
 
 
-def build_messages(question: str, hits: list[Hit]) -> list[dict]:
+def build_messages(question: str, hits: list[Hit], purpose: str = "") -> list[dict]:
     blocks = [f"[{i}] {hit.citation()}\n{hit.text}" for i, hit in enumerate(hits, start=1)]
     context = "\n\n---\n\n".join(blocks) if blocks else "(no sources found)"
     return [
-        {"role": "system", "content": SYSTEM_PROMPT},
+        {"role": "system", "content": SYSTEM_PROMPT + (f"\nThis knowledge base is for: {purpose}" if purpose else "")},
         {"role": "user", "content": f"Sources:\n\n{context}\n\nQuestion: {question}"},
     ]
 
 
-def answer(question: str, hits: list[Hit], chat_fn) -> Answer:
+def answer(question: str, hits: list[Hit], chat_fn, purpose: str = "") -> Answer:
     """chat_fn takes a list of chat messages and returns the model's reply text."""
     if not hits:
         return Answer("I couldn't find anything about that in your indexed folders.", [])
-    return Answer(chat_fn(build_messages(question, hits)), hits)
+    return Answer(chat_fn(build_messages(question, hits, purpose)), hits)
